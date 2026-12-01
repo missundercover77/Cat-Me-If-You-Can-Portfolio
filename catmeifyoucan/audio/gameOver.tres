@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="AudioCue" format=3 uid="uid://cje6st8wmy4wo"]
+
+[ext_resource type="AudioStream" uid="uid://mo3ipi1kxef8" path="res://audio/music/alphix-game-over-417465.mp3" id="1_2c0pj"]
+[ext_resource type="Script" uid="uid://jmdbl4yqab7d" path="res://scripts/Audio/AudioCue.cs" id="1_vt40v"]
+
+[resource]
+script = ExtResource("1_vt40v")
+Stream = ExtResource("1_2c0pj")
+VolumeDb = -6.0
+metadata/_custom_type_script = "uid://jmdbl4yqab7d"

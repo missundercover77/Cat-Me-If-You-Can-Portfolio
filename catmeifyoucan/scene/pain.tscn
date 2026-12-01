@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://dwicni7r23eyh"]
+
+[ext_resource type="PackedScene" uid="uid://dyiuktqpu0twa" path="res://AssetsBlender/Objets/pain-smooth.glb" id="1_y6u0k"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_0nq28"]
+height = 7.578949
+
+[node name="Pain" type="StaticBody3D" unique_id=215443929]
+
+[node name="pain-smooth" parent="." unique_id=1756597219 instance=ExtResource("1_y6u0k")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.001945734, 0.0056340694, -0.0046184063)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=2019205568]
+transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, -0.17782784, 0.1974228, -0.03421113)
+shape = SubResource("CapsuleShape3D_0nq28")

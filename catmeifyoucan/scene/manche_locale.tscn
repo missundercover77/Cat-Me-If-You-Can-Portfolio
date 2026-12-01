@@ -1,0 +1,193 @@
+[gd_scene format=3 uid="uid://d2rse2gelsqdt"]
+
+[ext_resource type="Script" uid="uid://c8ix8dogxl2ve" path="res://scripts/MancheLocale.cs" id="1"]
+[ext_resource type="Resource" uid="uid://tu01iirgvq4l" path="res://audio/ambiance.tres" id="2_rmdwk"]
+[ext_resource type="Theme" uid="uid://bqsv2i51m8npi" path="res://scene/theme_jeu.tres" id="2_theme"]
+[ext_resource type="Resource" uid="uid://cje6st8wmy4wo" path="res://audio/gameOver.tres" id="3_oy82s"]
+[ext_resource type="Resource" uid="uid://dvx58usrpj2l2" path="res://audio/countDown.tres" id="4_i7sfd"]
+
+[node name="Manche" type="CanvasLayer" unique_id=1296847029]
+process_mode = 3
+layer = 5
+script = ExtResource("1")
+_gameplayMusic = ExtResource("2_rmdwk")
+_defeatMusic = ExtResource("3_oy82s")
+_countdownSound = ExtResource("4_i7sfd")
+
+[node name="Infos" type="VBoxContainer" parent="." unique_id=903529129]
+offset_left = 18.0
+offset_top = 12.0
+mouse_filter = 2
+
+[node name="Statut" type="Label" parent="Infos" unique_id=2103883332]
+layout_mode = 2
+theme_override_constants/outline_size = 4
+
+[node name="Objectif" type="Label" parent="Infos" unique_id=966767651]
+layout_mode = 2
+theme_override_constants/outline_size = 4
+text = "Maj : marcher · E : prendre le fromage, puis le déposer à la tanière."
+
+[node name="Danger" type="Label" parent="Infos" unique_id=1091422811]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.86, 0.33, 1)
+theme_override_constants/outline_size = 6
+
+[node name="Joueurs" type="Label" parent="Infos" unique_id=1340507815]
+layout_mode = 2
+theme_override_constants/outline_size = 4
+
+[node name="IP" type="Label" parent="." unique_id=1938484801]
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -520.0
+offset_top = 12.0
+offset_right = -18.0
+offset_bottom = 38.0
+grow_horizontal = 0
+theme_override_colors/font_color = Color(1, 0.92, 0.62, 1)
+theme_override_constants/outline_size = 5
+horizontal_alignment = 2
+
+[node name="Decompte" type="Label" parent="." unique_id=1600786400]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -400.0
+offset_top = -120.0
+offset_right = 400.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(1, 0.86, 0.33, 1)
+theme_override_colors/font_outline_color = Color(0.29, 0.172, 0.09, 1)
+theme_override_constants/outline_size = 14
+theme_override_font_sizes/font_size = 72
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 2
+
+[node name="Annonce" type="Label" parent="." unique_id=1865272275]
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -380.0
+offset_top = 70.0
+offset_right = 380.0
+offset_bottom = 110.0
+grow_horizontal = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0.29, 0.172, 0.09, 1)
+theme_override_constants/outline_size = 8
+theme_override_font_sizes/font_size = 26
+horizontal_alignment = 1
+
+[node name="Pause" type="ColorRect" parent="." unique_id=1483174971]
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("2_theme")
+color = Color(0.03, 0.045, 0.06, 0.45)
+
+[node name="Centre" type="CenterContainer" parent="Pause" unique_id=1580510270]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Panneau" type="PanelContainer" parent="Pause/Centre" unique_id=559985299]
+custom_minimum_size = Vector2(360, 0)
+layout_mode = 2
+
+[node name="Marge" type="MarginContainer" parent="Pause/Centre/Panneau" unique_id=721797880]
+layout_mode = 2
+theme_override_constants/margin_left = 28
+theme_override_constants/margin_top = 24
+theme_override_constants/margin_right = 28
+theme_override_constants/margin_bottom = 28
+
+[node name="Contenu" type="VBoxContainer" parent="Pause/Centre/Panneau/Marge" unique_id=1971586754]
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="Titre" type="Label" parent="Pause/Centre/Panneau/Marge/Contenu" unique_id=949025562]
+layout_mode = 2
+theme_override_font_sizes/font_size = 28
+text = "Pause"
+horizontal_alignment = 1
+
+[node name="Note" type="Label" parent="Pause/Centre/Panneau/Marge/Contenu" unique_id=799337719]
+layout_mode = 2
+theme_override_font_sizes/font_size = 15
+text = "Le chat, lui, ne fait pas de pause…"
+horizontal_alignment = 1
+
+[node name="Reprendre" type="Button" parent="Pause/Centre/Panneau/Marge/Contenu" unique_id=1875558747]
+layout_mode = 2
+text = "Reprendre"
+
+[node name="Menu" type="Button" parent="Pause/Centre/Panneau/Marge/Contenu" unique_id=1423611271]
+layout_mode = 2
+text = "Menu principal"
+
+[node name="Fin" type="ColorRect" parent="." unique_id=1712745019]
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("2_theme")
+color = Color(0.03, 0.045, 0.06, 0.55)
+
+[node name="Centre" type="CenterContainer" parent="Fin" unique_id=756738953]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Panneau" type="PanelContainer" parent="Fin/Centre" unique_id=691589743]
+custom_minimum_size = Vector2(420, 0)
+layout_mode = 2
+
+[node name="Marge" type="MarginContainer" parent="Fin/Centre/Panneau" unique_id=1496176225]
+layout_mode = 2
+theme_override_constants/margin_left = 28
+theme_override_constants/margin_top = 24
+theme_override_constants/margin_right = 28
+theme_override_constants/margin_bottom = 28
+
+[node name="Contenu" type="VBoxContainer" parent="Fin/Centre/Panneau/Marge" unique_id=380243202]
+layout_mode = 2
+theme_override_constants/separation = 16
+alignment = 1
+
+[node name="Resultat" type="Label" parent="Fin/Centre/Panneau/Marge/Contenu" unique_id=1045255611]
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+horizontal_alignment = 1
+autowrap_mode = 2
+
+[node name="Rejouer" type="Button" parent="Fin/Centre/Panneau/Marge/Contenu" unique_id=912055654]
+layout_mode = 2
+text = "Rejouer"
+
+[node name="AttenteHote" type="Label" parent="Fin/Centre/Panneau/Marge/Contenu" unique_id=133547914]
+visible = false
+layout_mode = 2
+theme_override_font_sizes/font_size = 16
+text = "En attente de l'hôte pour rejouer…"
+horizontal_alignment = 1
+
+[node name="Menu" type="Button" parent="Fin/Centre/Panneau/Marge/Contenu" unique_id=1079024525]
+layout_mode = 2
+text = "Menu principal"

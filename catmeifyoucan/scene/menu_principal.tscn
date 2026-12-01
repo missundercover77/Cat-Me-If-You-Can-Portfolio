@@ -1,0 +1,325 @@
+[gd_scene format=3 uid="uid://uyeck1cyeoja"]
+
+[ext_resource type="PackedScene" uid="uid://dwicni7r23eyh" path="res://scene/pain.tscn" id="3_twjmo"]
+[ext_resource type="PackedScene" uid="uid://bhusttbmvydso" path="res://scene/spatule.tscn" id="10_uvqca"]
+[ext_resource type="Script" uid="uid://dsug0v6upd0lf" path="res://scripts/Menu/MenuAmbiance.cs" id="ambiance"]
+[ext_resource type="Script" uid="uid://dhsnakaekku6c" path="res://scripts/Menu/CameraMenu.cs" id="camera_menu"]
+[ext_resource type="PackedScene" uid="uid://mdyclir4qq0q" path="res://scene/chat.tscn" id="chat"]
+[ext_resource type="PackedScene" path="res://AssetsBlender/Cuisine_Multijoueur/Cuisine_Multijoueur.tscn" id="cuisine"]
+[ext_resource type="PackedScene" uid="uid://bhyn2e1q61ori" path="res://AssetsBlender/Objets/fromage.glb" id="fromage_glb"]
+[ext_resource type="Script" uid="uid://ba8yedbiya3sv" path="res://scripts/Menu/MenuPrincipal.cs" id="menu"]
+[ext_resource type="NavigationMesh" path="res://scene/navigation_cuisine.tres" id="nav"]
+[ext_resource type="Theme" uid="uid://bqsv2i51m8npi" path="res://scene/theme_jeu.tres" id="theme"]
+
+[sub_resource type="Gradient" id="degrade"]
+offsets = PackedFloat32Array(0, 0.55, 1)
+colors = PackedColorArray(0.08, 0.05, 0.02, 0.45, 0.08, 0.05, 0.02, 0.3, 0.08, 0.05, 0.02, 0)
+
+[sub_resource type="GradientTexture2D" id="degrade_voile"]
+gradient = SubResource("degrade")
+width = 256
+height = 4
+
+[node name="MenuPrincipal" type="Node3D" unique_id=1133682600 node_paths=PackedStringArray("Fromages")]
+script = ExtResource("ambiance")
+Fromages = NodePath("Fromages")
+
+[node name="NavigationRegion3D" type="NavigationRegion3D" parent="." unique_id=1842126856]
+navigation_mesh = ExtResource("nav")
+
+[node name="Cuisine" parent="NavigationRegion3D" unique_id=1090640555 instance=ExtResource("cuisine")]
+
+[node name="Pain" parent="NavigationRegion3D" unique_id=1369052685 instance=ExtResource("3_twjmo")]
+transform = Transform3D(-6.1817236e-09, -6.1817236e-09, -0.2, -0.10911562, 0.16761199, -1.8080419e-09, 0.16761199, 0.10911562, -8.5532665e-09, -1.1748546, 0.4023951, 3.621983)
+
+[node name="Spatule" parent="NavigationRegion3D" unique_id=1062394314 instance=ExtResource("10_uvqca")]
+transform = Transform3D(-2, 6.193706e-08, -2.4766203e-07, -9.464597e-08, 1.622083, 1.1699775, 2.3709661e-07, 1.1699775, -1.622083, -1.0434034, 1.2270498, 1.9336517)
+
+[node name="Chat" parent="." unique_id=507317897 instance=ExtResource("chat")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0.85, -8)
+
+[node name="Visuel" parent="Chat" index="0"]
+transform = Transform3D(-1, 0, 2.5351817e-06, 0, 1, 0, -2.5351817e-06, 0, -1, 0, -0.8, 0)
+ToujoursLocal = true
+
+[node name="AgentController" parent="Chat" index="2" unique_id=1685301622 node_paths=PackedStringArray("PointsPatrouille")]
+PointsPatrouille = [NodePath("../../Patrouille/P1"), NodePath("../../Patrouille/P2"), NodePath("../../Patrouille/P3"), NodePath("../../Patrouille/P4"), NodePath("../../Patrouille/P5"), NodePath("../../Patrouille/P6"), NodePath("../../Patrouille/P7")]
+
+[node name="Patrouille" type="Node3D" parent="." unique_id=1442240662]
+
+[node name="P1" type="Marker3D" parent="Patrouille" unique_id=1722550556]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12, 0, -7)
+
+[node name="P2" type="Marker3D" parent="Patrouille" unique_id=1827492762]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9, 0, 2)
+
+[node name="P3" type="Marker3D" parent="Patrouille" unique_id=134738553]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 0, 3)
+
+[node name="P4" type="Marker3D" parent="Patrouille" unique_id=822101675]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 0, -6)
+
+[node name="P5" type="Marker3D" parent="Patrouille" unique_id=1158775197]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12, 0, 5)
+
+[node name="P6" type="Marker3D" parent="Patrouille" unique_id=1236921932]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 0, 10)
+
+[node name="P7" type="Marker3D" parent="Patrouille" unique_id=133118340]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14, 0, 9)
+
+[node name="Fromages" type="Node3D" parent="." unique_id=1791423116]
+
+[node name="fromage" parent="Fromages" unique_id=453733367 instance=ExtResource("fromage_glb")]
+transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, 12, 0.274, -5)
+
+[node name="fromage2" parent="Fromages" unique_id=1952827901 instance=ExtResource("fromage_glb")]
+transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, 6.662, 0.274, -12.423)
+
+[node name="fromage3" parent="Fromages" unique_id=494339368 instance=ExtResource("fromage_glb")]
+transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, 8.434, 0.603, 1.888)
+
+[node name="fromage4" parent="Fromages" unique_id=75219600 instance=ExtResource("fromage_glb")]
+transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, -0.872, 2.524, -1.161)
+
+[node name="fromage5" parent="Fromages" unique_id=804731508 instance=ExtResource("fromage_glb")]
+transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, -8.949, 0.171, 2.411)
+
+[node name="fromage6" parent="Fromages" unique_id=1500114839 instance=ExtResource("fromage_glb")]
+transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, -14.839, 0.171, -2.93)
+
+[node name="CameraMenu" type="Camera3D" parent="." unique_id=735718298 node_paths=PackedStringArray("Chat", "Fondu")]
+transform = Transform3D(1, 0, 0, 0, 0.8, 0.6, 0, -0.6, 0.8, 0, 9, 14)
+current = true
+fov = 62.0
+script = ExtResource("camera_menu")
+Chat = NodePath("../Chat")
+Fondu = NodePath("../Fondu/Noir")
+
+[node name="Fondu" type="CanvasLayer" parent="." unique_id=1118585766]
+
+[node name="Voile" type="TextureRect" parent="Fondu" unique_id=1334511861]
+anchors_preset = 9
+anchor_bottom = 1.0
+offset_right = 760.0
+grow_vertical = 2
+mouse_filter = 2
+texture = SubResource("degrade_voile")
+expand_mode = 1
+
+[node name="Noir" type="ColorRect" parent="Fondu" unique_id=1271320858]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0, 0, 0, 1)
+
+[node name="Interface" type="CanvasLayer" parent="." unique_id=991800005]
+layer = 2
+
+[node name="Menu" type="Control" parent="Interface" unique_id=1973969720 node_paths=PackedStringArray("AddressInput", "StatusLabel", "HostButton", "JoinButton", "QuitButton", "Accueil", "Salon", "TitreSalon", "IpSalon", "NoteIp", "CopierButton", "ListeJoueurs", "LancerButton", "QuitterSalonButton", "StatutSalon", "Titre", "Astuce", "Panneau")]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme = ExtResource("theme")
+script = ExtResource("menu")
+AddressInput = NodePath("Panneau/Marge/Pile/Accueil/AddressInput")
+StatusLabel = NodePath("Panneau/Marge/Pile/Accueil/StatusLabel")
+HostButton = NodePath("Panneau/Marge/Pile/Accueil/HostButton")
+JoinButton = NodePath("Panneau/Marge/Pile/Accueil/JoinButton")
+QuitButton = NodePath("Panneau/Marge/Pile/Accueil/QuitButton")
+Accueil = NodePath("Panneau/Marge/Pile/Accueil")
+Salon = NodePath("Panneau/Marge/Pile/Salon")
+TitreSalon = NodePath("Panneau/Marge/Pile/Salon/TitreSalon")
+IpSalon = NodePath("Panneau/Marge/Pile/Salon/LigneIp/IpSalon")
+NoteIp = NodePath("Panneau/Marge/Pile/Salon/NoteIp")
+CopierButton = NodePath("Panneau/Marge/Pile/Salon/LigneIp/CopierButton")
+ListeJoueurs = NodePath("Panneau/Marge/Pile/Salon/ListeJoueurs")
+LancerButton = NodePath("Panneau/Marge/Pile/Salon/LancerButton")
+QuitterSalonButton = NodePath("Panneau/Marge/Pile/Salon/QuitterSalonButton")
+StatutSalon = NodePath("Panneau/Marge/Pile/Salon/StatutSalon")
+Titre = NodePath("Titre")
+Astuce = NodePath("Astuce")
+Panneau = NodePath("Panneau")
+
+[node name="Titre" type="Label" parent="Interface/Menu" unique_id=348001840]
+layout_mode = 0
+offset_left = 44.0
+offset_top = 22.0
+offset_right = 640.0
+offset_bottom = 112.0
+theme_override_colors/font_color = Color(1, 0.82, 0.25, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.35)
+theme_override_colors/font_outline_color = Color(0.29, 0.172, 0.09, 1)
+theme_override_constants/shadow_offset_x = 4
+theme_override_constants/shadow_offset_y = 6
+theme_override_constants/outline_size = 22
+theme_override_font_sizes/font_size = 64
+text = "Cat me if you can"
+
+[node name="SousTitre" type="Label" parent="Interface/Menu" unique_id=1852834765]
+layout_mode = 0
+offset_left = 52.0
+offset_top = 108.0
+offset_right = 640.0
+offset_bottom = 138.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0.29, 0.172, 0.09, 1)
+theme_override_constants/outline_size = 8
+theme_override_font_sizes/font_size = 20
+text = "Des souris, du fromage… et un chat affamé."
+
+[node name="Panneau" type="PanelContainer" parent="Interface/Menu" unique_id=908574757]
+custom_minimum_size = Vector2(420, 0)
+layout_mode = 0
+offset_left = 48.0
+offset_top = 150.0
+offset_right = 468.0
+offset_bottom = 560.0
+
+[node name="Marge" type="MarginContainer" parent="Interface/Menu/Panneau" unique_id=34462424]
+layout_mode = 2
+theme_override_constants/margin_left = 28
+theme_override_constants/margin_top = 22
+theme_override_constants/margin_right = 28
+theme_override_constants/margin_bottom = 26
+
+[node name="Pile" type="VBoxContainer" parent="Interface/Menu/Panneau/Marge" unique_id=2034493574]
+layout_mode = 2
+
+[node name="Accueil" type="VBoxContainer" parent="Interface/Menu/Panneau/Marge/Pile" unique_id=717467792]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="LabelHeberger" type="Label" parent="Interface/Menu/Panneau/Marge/Pile/Accueil" unique_id=2021770219]
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "Jouer avec des amis"
+
+[node name="HostButton" type="Button" parent="Interface/Menu/Panneau/Marge/Pile/Accueil" unique_id=182626835]
+layout_mode = 2
+text = "Héberger une partie"
+
+[node name="Separateur1" type="HSeparator" parent="Interface/Menu/Panneau/Marge/Pile/Accueil" unique_id=936436977]
+layout_mode = 2
+
+[node name="LabelRejoindre" type="Label" parent="Interface/Menu/Panneau/Marge/Pile/Accueil" unique_id=1680184049]
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "Rejoindre une partie"
+
+[node name="AddressInput" type="LineEdit" parent="Interface/Menu/Panneau/Marge/Pile/Accueil" unique_id=820720386]
+layout_mode = 2
+placeholder_text = "IP de l'hôte, ex. 192.168.1.20"
+select_all_on_focus = true
+
+[node name="JoinButton" type="Button" parent="Interface/Menu/Panneau/Marge/Pile/Accueil" unique_id=274696187]
+layout_mode = 2
+text = "Rejoindre"
+
+[node name="Separateur2" type="HSeparator" parent="Interface/Menu/Panneau/Marge/Pile/Accueil" unique_id=1876233032]
+layout_mode = 2
+
+[node name="QuitButton" type="Button" parent="Interface/Menu/Panneau/Marge/Pile/Accueil" unique_id=1491103186]
+layout_mode = 2
+text = "Quitter"
+
+[node name="StatusLabel" type="Label" parent="Interface/Menu/Panneau/Marge/Pile/Accueil" unique_id=1525787199]
+custom_minimum_size = Vector2(360, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.72, 0.22, 0.12, 1)
+theme_override_font_sizes/font_size = 16
+horizontal_alignment = 1
+autowrap_mode = 2
+
+[node name="Salon" type="VBoxContainer" parent="Interface/Menu/Panneau/Marge/Pile" unique_id=1156490623]
+visible = false
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="TitreSalon" type="Label" parent="Interface/Menu/Panneau/Marge/Pile/Salon" unique_id=213140085]
+layout_mode = 2
+theme_override_font_sizes/font_size = 26
+text = "Ton salon"
+
+[node name="LabelIp" type="Label" parent="Interface/Menu/Panneau/Marge/Pile/Salon" unique_id=1411315072]
+layout_mode = 2
+theme_override_font_sizes/font_size = 15
+text = "Adresse IP de la partie"
+
+[node name="LigneIp" type="HBoxContainer" parent="Interface/Menu/Panneau/Marge/Pile/Salon" unique_id=2062443372]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="IpSalon" type="Label" parent="Interface/Menu/Panneau/Marge/Pile/Salon/LigneIp" unique_id=1326458172]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.86, 0.33, 0.2, 1)
+theme_override_font_sizes/font_size = 36
+text = "192.168.0.1"
+
+[node name="CopierButton" type="Button" parent="Interface/Menu/Panneau/Marge/Pile/Salon/LigneIp" unique_id=558856478]
+layout_mode = 2
+size_flags_vertical = 4
+theme_override_font_sizes/font_size = 16
+text = "Copier l’IP"
+
+[node name="NoteIp" type="Label" parent="Interface/Menu/Panneau/Marge/Pile/Salon" unique_id=2018164679]
+custom_minimum_size = Vector2(360, 0)
+layout_mode = 2
+theme_override_font_sizes/font_size = 15
+autowrap_mode = 2
+
+[node name="Separateur" type="HSeparator" parent="Interface/Menu/Panneau/Marge/Pile/Salon" unique_id=846907954]
+layout_mode = 2
+
+[node name="LabelJoueurs" type="Label" parent="Interface/Menu/Panneau/Marge/Pile/Salon" unique_id=1524507819]
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+text = "Souris connectées"
+
+[node name="ListeJoueurs" type="VBoxContainer" parent="Interface/Menu/Panneau/Marge/Pile/Salon" unique_id=765516629]
+layout_mode = 2
+
+[node name="LancerButton" type="Button" parent="Interface/Menu/Panneau/Marge/Pile/Salon" unique_id=1200968827]
+layout_mode = 2
+text = "Lancer la partie"
+
+[node name="QuitterSalonButton" type="Button" parent="Interface/Menu/Panneau/Marge/Pile/Salon" unique_id=1529301721]
+layout_mode = 2
+text = "Quitter le salon"
+
+[node name="StatutSalon" type="Label" parent="Interface/Menu/Panneau/Marge/Pile/Salon" unique_id=87103110]
+custom_minimum_size = Vector2(360, 0)
+layout_mode = 2
+theme_override_font_sizes/font_size = 15
+horizontal_alignment = 1
+autowrap_mode = 2
+
+[node name="Astuce" type="Label" parent="Interface/Menu" unique_id=1832789649]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 500.0
+offset_top = -76.0
+offset_right = -24.0
+offset_bottom = -24.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0.29, 0.172, 0.09, 1)
+theme_override_constants/outline_size = 7
+theme_override_font_sizes/font_size = 17
+horizontal_alignment = 1
+vertical_alignment = 2
+autowrap_mode = 3
+
+[editable path="Chat"]

@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="AudioCue" format=3 uid="uid://dx7f51dcd4yg0"]
+
+[ext_resource type="AudioStream" uid="uid://cdubdjcw8cog5" path="res://audio/music/mouseSqueack.mp3" id="1_c8nmc"]
+[ext_resource type="Script" uid="uid://jmdbl4yqab7d" path="res://scripts/Audio/AudioCue.cs" id="1_mmhbj"]
+
+[resource]
+script = ExtResource("1_mmhbj")
+Stream = ExtResource("1_c8nmc")
+VolumeDb = -6.0
+metadata/_custom_type_script = "uid://jmdbl4yqab7d"

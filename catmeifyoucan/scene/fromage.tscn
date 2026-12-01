@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://c68xtn6sa5a3f"]
+
+[ext_resource type="Script" uid="uid://uaskrku04bac" path="res://scripts/Fromage.cs" id="1_v32xi"]
+[ext_resource type="PackedScene" uid="uid://bhyn2e1q61ori" path="res://AssetsBlender/Objets/fromage.glb" id="2_rp840"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_uj3h4"]
+
+[node name="fromage" type="Node3D" unique_id=1766821603 node_paths=PackedStringArray("PickupZone")]
+script = ExtResource("1_v32xi")
+PickupZone = NodePath("PickUpZone")
+
+[node name="fromage" parent="." unique_id=1767616827 instance=ExtResource("2_rp840")]
+transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, -0.30414176, 0, -0.03286898)
+
+[node name="PickUpZone" type="Area3D" parent="." unique_id=411470749]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="PickUpZone" unique_id=59220520]
+transform = Transform3D(3.315, 0, 0, 0, 3.315, 0, 0, 0, 3.315, 0, 0, 0)
+shape = SubResource("SphereShape3D_uj3h4")

@@ -1,0 +1,77 @@
+[gd_scene format=3 uid="uid://pomy3h6wbmln"]
+
+[ext_resource type="Script" uid="uid://bx71sdgnaatmo" path="res://scripts/Souris.cs" id="1_ci5g1"]
+[ext_resource type="Resource" uid="uid://di3frqg3vua3s" path="res://audio/jump.tres" id="2_nrng5"]
+[ext_resource type="Resource" uid="uid://bvst75x2151vw" path="res://audio/damage.tres" id="3_ikifp"]
+[ext_resource type="Resource" uid="uid://c7yxhd54he2ci" path="res://audio/death.tres" id="4_nrng5"]
+[ext_resource type="Resource" uid="uid://dx7f51dcd4yg0" path="res://audio/mouse_run.tres" id="5_1x6cc"]
+[ext_resource type="Resource" uid="uid://chxyursm5ipj0" path="res://audio/cheeseTaken.tres" id="6_u3omh"]
+[ext_resource type="Script" uid="uid://d4muw6s0sxgbb" path="res://scripts/AnimationAnimal.cs" id="anim"]
+[ext_resource type="PackedScene" uid="uid://dny6x8hl0jig5" path="res://AssetsBlender/Animaux/Souris.glb" id="animal"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_lktjn"]
+radius = 0.25
+
+[sub_resource type="SceneReplicationConfig" id="Replication_souris"]
+properties/0/path = NodePath(".:position")
+properties/0/spawn = true
+properties/0/replication_mode = 1
+properties/1/path = NodePath(".:rotation")
+properties/1/spawn = true
+properties/1/replication_mode = 1
+properties/2/path = NodePath("Visuel:rotation")
+properties/2/spawn = true
+properties/2/replication_mode = 1
+properties/3/path = NodePath("Visuel:Clip")
+properties/3/spawn = true
+properties/3/replication_mode = 2
+
+[node name="SouritTest" type="CharacterBody3D" unique_id=306938169 node_paths=PackedStringArray("CameraPivot", "HoldPoint")]
+script = ExtResource("1_ci5g1")
+CameraPivot = NodePath("CameraPivot/SpringArm3D")
+HoldPoint = NodePath("HoldPoint")
+_jumpSound = ExtResource("2_nrng5")
+_damageSound = ExtResource("3_ikifp")
+_deathSound = ExtResource("4_nrng5")
+_footstepSound = ExtResource("5_1x6cc")
+_holdSound = ExtResource("6_u3omh")
+
+[node name="Visuel" type="Node3D" parent="." unique_id=1381983464]
+transform = Transform3D(-1, 0, 2.5351817e-06, 0, 1, 0, -2.5351817e-06, 0, -1, 0, -0.25, 0)
+script = ExtResource("anim")
+
+[node name="Modele" parent="Visuel" unique_id=1798643370 instance=ExtResource("animal")]
+transform = Transform3D(0.51, 0, 0, 0, 0.51, 0, 0, 0, 0.51, 0, 0, 0)
+
+[node name="Queue_2" parent="Visuel/Modele/Souris/Corps/Queue_0/Queue_1" parent_id_path=PackedInt32Array(1798643370, 1340428043) index="0" unique_id=1146715738]
+transform = Transform3D(0.9969336, 0, -0.0782526, 0, 1, 0, 0.0782526, 0, 0.9969336, 0, 0.029999971, -0.17)
+
+[node name="Queue_3" parent="Visuel/Modele/Souris/Corps/Queue_0/Queue_1/Queue_2" index="0" unique_id=1972802241]
+transform = Transform3D(0.9952436, 0, -0.09741759, 0, 1, 0, 0.09741759, 0, 0.9952436, 0, 0.029999971, -0.17000002)
+
+[node name="Queue_4" parent="Visuel/Modele/Souris/Corps/Queue_0/Queue_1/Queue_2/Queue_3" index="0" unique_id=687675648]
+transform = Transform3D(0.99526185, 0, -0.09723088, 0, 1, 0, 0.09723088, 0, 0.99526185, 0, 0.029999912, -0.17000008)
+
+[node name="Queue_5" parent="Visuel/Modele/Souris/Corps/Queue_0/Queue_1/Queue_2/Queue_3/Queue_4" index="0" unique_id=338903]
+transform = Transform3D(0.9969745, 0, -0.07772888, 0, 1, 0, 0.07772888, 0, 0.9969745, 0, 0.029999912, -0.17000008)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1410240312]
+shape = SubResource("SphereShape3D_lktjn")
+
+[node name="CameraPivot" type="Node3D" parent="." unique_id=1040132651]
+
+[node name="SpringArm3D" type="SpringArm3D" parent="CameraPivot" unique_id=1272322251]
+spring_length = 2.4
+
+[node name="Camera3D" type="Camera3D" parent="CameraPivot/SpringArm3D" unique_id=2006804640]
+
+[node name="HoldPoint" type="Node3D" parent="." unique_id=1953732281]
+editor_description = "Point ou le fromage est tenu sur le joueur"
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.24, -0.45)
+
+[node name="Synchro" type="MultiplayerSynchronizer" parent="." unique_id=1854019371]
+replication_config = SubResource("Replication_souris")
+
+[node name="FootstepPlayer" type="AudioStreamPlayer" parent="." unique_id=552562001]
+
+[editable path="Visuel/Modele"]

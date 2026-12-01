@@ -1,0 +1,155 @@
+[gd_scene format=3 uid="uid://h1l5is3aw3pu"]
+
+[ext_resource type="PackedScene" uid="uid://pomy3h6wbmln" path="res://scene/sourit_test.tscn" id="1_laip1"]
+[ext_resource type="PackedScene" uid="uid://mdyclir4qq0q" path="res://scene/chat.tscn" id="2_r7g7t"]
+[ext_resource type="Script" uid="uid://dd033ikg8uljm" path="res://scripts/ScriptminimapCamera.cs" id="3_ar7d5"]
+[ext_resource type="PackedScene" uid="uid://bn3s8dw7rsygu" path="res://scene/taniere.tscn" id="4_rvlfy"]
+[ext_resource type="PackedScene" uid="uid://c68xtn6sa5a3f" path="res://scene/fromage.tscn" id="5_3cbxy"]
+
+[ext_resource type="PackedScene" path="res://scene/manche_locale.tscn" id="hud"]
+
+[sub_resource type="CapsuleShape3D" id="capture"]
+radius = 0.55
+height = 2.1
+
+[sub_resource type="NavigationMesh" id="NavigationMesh_4kxuq"]
+vertices = PackedVector3Array(-3.75, 0.45, -10.75, -1.5, 0.45, -11, -1.5, 0.45, -19.5, -19.5, 0.45, -6.5, -3.5, 0.45, -6.75, -19.5, 0.45, -19.5, 0.5, 0.45, -7, -1.5, 0.45, -6.75, -1.5, 0.45, -3.25, 2.25, 0.45, -3.25, 2.5, 0.45, -1, 19.5, 0.45, -1, 0.5, 0.45, -10.75, 19.5, 0.45, -19.5, -2.75, 1.2, -10, -2.75, 1.2, -7.75, -0.5, 1.2, -7.75, -0.5, 1.2, -10, -3.5, 0.45, -3.25, -3.75, 0.45, -1.5, -19.5, 0.45, -1.75, -2.75, 5.45, -2.25, -2.75, 5.45, 2, 1.5, 5.45, 2, 1.5, 5.45, -2.25, -2.5, 0.45, -2, -2.5, 0.45, 1.75, 1.25, 0.45, 1.75, 1.25, 0.45, -2, -19.5, 0.45, 1.5, -3.75, 0.45, 1.25, 2.5, 0.45, 0.75, 19.5, 0.45, 0.75, 2.25, 0.45, 3, 0.25, 0.45, 3, 0.25, 0.45, 19.5, 19.5, 0.45, 19.5, -3.5, 0.45, 3, -19.5, 0.45, 19.5, -1.5, 0.45, 19.5, -1.5, 0.45, 3)
+polygons = [PackedInt32Array(0, 2, 1), PackedInt32Array(0, 4, 3), PackedInt32Array(2, 0, 5), PackedInt32Array(5, 0, 3), PackedInt32Array(7, 6, 8), PackedInt32Array(8, 6, 9), PackedInt32Array(11, 10, 9), PackedInt32Array(9, 6, 12), PackedInt32Array(12, 1, 2), PackedInt32Array(12, 2, 9), PackedInt32Array(9, 2, 13), PackedInt32Array(9, 13, 11), PackedInt32Array(17, 16, 14), PackedInt32Array(14, 16, 15), PackedInt32Array(4, 7, 18), PackedInt32Array(18, 7, 8), PackedInt32Array(18, 19, 4), PackedInt32Array(4, 19, 20), PackedInt32Array(4, 20, 3), PackedInt32Array(24, 23, 21), PackedInt32Array(21, 23, 22), PackedInt32Array(28, 27, 25), PackedInt32Array(25, 27, 26), PackedInt32Array(30, 29, 19), PackedInt32Array(19, 29, 20), PackedInt32Array(10, 11, 31), PackedInt32Array(31, 11, 32), PackedInt32Array(35, 34, 33), PackedInt32Array(33, 31, 32), PackedInt32Array(35, 33, 36), PackedInt32Array(36, 33, 32), PackedInt32Array(30, 37, 29), PackedInt32Array(29, 37, 38), PackedInt32Array(38, 37, 39), PackedInt32Array(37, 40, 39), PackedInt32Array(40, 34, 39), PackedInt32Array(39, 34, 35)]
+
+[sub_resource type="BoxMesh" id="BoxMesh_mm1bc"]
+size = Vector3(3, 0.2, 3)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ar7d5"]
+size = Vector3(3, 0.2, 3)
+
+[sub_resource type="BoxMesh" id="BoxMesh_4kxuq"]
+size = Vector3(40, 0.1, 40)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_mti6b"]
+albedo_color = Color(0.51529473, 0.5201126, 0.45506233, 1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_p187t"]
+size = Vector3(40, 0.1, 40)
+
+[sub_resource type="BoxMesh" id="BoxMesh_mti6b"]
+size = Vector3(5, 5, 5)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_r7g7t"]
+size = Vector3(5, 5, 5)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_uj3h4"]
+bg_color = Color(1, 1, 1, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+expand_margin_left = 8.0
+expand_margin_top = 8.0
+expand_margin_right = 8.0
+expand_margin_bottom = 8.0
+shadow_color = Color(0, 0, 0, 0.23529412)
+shadow_size = 16
+
+[node name="MapTest" type="Node3D" unique_id=942412915]
+
+[node name="NavigationRegion3D" type="NavigationRegion3D" parent="." unique_id=1698752054]
+navigation_mesh = SubResource("NavigationMesh_4kxuq")
+
+[node name="Abrit" type="StaticBody3D" parent="NavigationRegion3D" unique_id=1319227376]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.5502052, 0.7491069, -8.917593)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="NavigationRegion3D/Abrit" unique_id=760759154]
+mesh = SubResource("BoxMesh_mm1bc")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="NavigationRegion3D/Abrit" unique_id=729991708]
+shape = SubResource("BoxShape3D_ar7d5")
+
+[node name="Sol" type="StaticBody3D" parent="NavigationRegion3D" unique_id=1356617237]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="NavigationRegion3D/Sol" unique_id=1026674452]
+mesh = SubResource("BoxMesh_4kxuq")
+surface_material_override/0 = SubResource("StandardMaterial3D_mti6b")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="NavigationRegion3D/Sol" unique_id=2057194471]
+shape = SubResource("BoxShape3D_p187t")
+
+[node name="Obstacle" type="StaticBody3D" parent="NavigationRegion3D" unique_id=42116683]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.7444887, 2.5628471, -0.06400728)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="NavigationRegion3D/Obstacle" unique_id=212790882]
+mesh = SubResource("BoxMesh_mti6b")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="NavigationRegion3D/Obstacle" unique_id=821221991]
+shape = SubResource("BoxShape3D_r7g7t")
+
+[node name="SouritTest" parent="." unique_id=306938169 instance=ExtResource("1_laip1")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.521452, 0.3000002, -8.965229)
+
+[node name="Chat" parent="." unique_id=1976354759 instance=ExtResource("2_r7g7t")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.3224297, 1.0500002, 7.5196714)
+
+[node name="AgentController" parent="Chat" index="2" unique_id=1685301622 node_paths=PackedStringArray("Target", "PointsPatrouille")]
+Target = NodePath("../../SouritTest")
+PointsPatrouille = [NodePath("../../PointTestA"), NodePath("../../PointTestB"), NodePath("../../PointTestC"), NodePath("../../PointTestD")]
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=2062687339]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_bottom = 16
+
+[node name="PanelContainer" type="PanelContainer" parent="MarginContainer" unique_id=1524969671]
+layout_mode = 2
+size_flags_horizontal = 8
+size_flags_vertical = 8
+theme_override_styles/panel = SubResource("StyleBoxFlat_uj3h4")
+
+[node name="SubViewportContainer" type="SubViewportContainer" parent="MarginContainer/PanelContainer" unique_id=1974314078]
+custom_minimum_size = Vector2(320, 180)
+layout_mode = 2
+stretch = true
+metadata/_edit_use_anchors_ = true
+
+[node name="SubViewport" type="SubViewport" parent="MarginContainer/PanelContainer/SubViewportContainer" unique_id=1537947647]
+handle_input_locally = false
+size = Vector2i(320, 180)
+render_target_update_mode = 4
+
+[node name="MinimapCamera" type="Camera3D" parent="MarginContainer/PanelContainer/SubViewportContainer/SubViewport" unique_id=1695076366 node_paths=PackedStringArray("_target")]
+transform = Transform3D(1, 0, 0, 0, -0.00031344494, 0.99999994, 0, -0.99999994, -0.00031344494, -1.7622147, 7.519412, -8.903862)
+script = ExtResource("3_ar7d5")
+_target = NodePath("../../../../../SouritTest")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=452331714]
+transform = Transform3D(1, 0, 0, 0, 0.26174492, 0.96513706, 0, -0.96513706, 0.26174492, 0, 18.02702, 0)
+
+[node name="Taniere" parent="." unique_id=1247902739 instance=ExtResource("4_rvlfy")]
+transform = Transform3D(-4.371138e-08, 0, -0.9999998, 0, 1, 0, 0.9999998, 0, -4.371138e-08, 0, 1.3507731, 2.8163943)
+
+[node name="fromage" parent="." unique_id=1766821603 instance=ExtResource("5_3cbxy")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6010525, 13.282534)
+
+[node name="PointTestA" type="Marker3D" parent="." unique_id=1545826270]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.428492, 0, 15.825859)
+
+[node name="PointTestB" type="Marker3D" parent="." unique_id=337631123]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.428492, 0, -13.8792095)
+
+[node name="PointTestC" type="Marker3D" parent="." unique_id=1634780655]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13.131222, 0, -13.8792095)
+
+[node name="PointTestD" type="Marker3D" parent="." unique_id=1711854653]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13.131222, 0, 16.505836)
+
+[node name="Capture" type="Area3D" parent="Chat"]
+collision_layer = 0
+
+[node name="Forme" type="CollisionShape3D" parent="Chat/Capture"]
+shape = SubResource("capture")
+
+[node name="Manche" parent="." instance=ExtResource("hud")]
+
+[editable path="Chat"]

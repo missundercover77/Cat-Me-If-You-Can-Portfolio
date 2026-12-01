@@ -1,0 +1,14 @@
+# Godot 4+ specific ignores
+.godot/
+/android/
+
+# Visual Studio
+.vs/
+
+# Rider
+.idea/
+
+
+# Fichiers de compilation C#
+bin/
+obj/

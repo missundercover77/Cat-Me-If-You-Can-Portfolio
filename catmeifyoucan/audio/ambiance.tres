@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="AudioCue" format=3 uid="uid://tu01iirgvq4l"]
+
+[ext_resource type="AudioStream" uid="uid://d4cqbje57gwnl" path="res://audio/music/bg_music.mp3" id="1_7w76u"]
+[ext_resource type="Script" uid="uid://jmdbl4yqab7d" path="res://scripts/Audio/AudioCue.cs" id="1_svv62"]
+
+[resource]
+script = ExtResource("1_svv62")
+Stream = ExtResource("1_7w76u")
+VolumeDb = -6.0
+metadata/_custom_type_script = "uid://jmdbl4yqab7d"

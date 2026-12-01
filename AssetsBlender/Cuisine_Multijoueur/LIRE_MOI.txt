@@ -1,0 +1,46 @@
+CUISINE MULTIJOUEUR - CATMEIFYOUCAN
+
+Arena low poly de 20 x 16 unites, prevue pour un chat et au moins 3 souris.
+Ce pack est un decor jouable; il ne contient pas le code reseau, l'IA
+ou les personnages. Les emplacements de depart sont des reperes.
+
+INSTALLATION GODOT 4
+1. Copier le dossier Cuisine_Multijoueur entier a la racine du projet.
+2. Attendre l'import du GLB.
+3. Glisser Cuisine_Multijoueur.tscn dans la scene du jeu.
+   Cette scene ajoute les collisions, les reperes et l'eclairage.
+   Le GLB seul ne contient pas les collisions Godot.
+4. Si ton jeu possede deja un WorldEnvironment et une lumiere,
+   ajuster ceux de cette scene pour eviter de les cumuler.
+
+ECHelLE ET PASSAGES
+Dimensions en unites Godot, environ 1 unite = 1 metre.
+Souris conseillee : collision de hauteur 0.45, largeur 0.35 a 0.45.
+Chat conseille : collision de hauteur 1.2 a 1.5, largeur 0.8 a 1.0.
+Ce sont des dimensions totales, pas les rayons d'une capsule.
+Adapter le visuel aux collisions, en gardant CharacterBody3D a echelle 1.
+Passage sous meubles du fond : hauteur 0.70.
+Passages sous ilot : hauteur 0.87.
+Trois refuges en carton : hauteur interieure 0.72, largeur 1.20,
+ouverts aux deux extremites. Pas de cachette fermee en cul-de-sac.
+La table est accessible aussi au chat : elle sert d'obstacle de poursuite.
+Les meubles et les caisses coupent les lignes de vue; la detection
+et la perte de cible doivent etre gerees dans le code du jeu.
+
+REPERES DE DEPART
+Spawn_Souris_1, Spawn_Souris_2, Spawn_Souris_3 et Spawn_Chat sont
+des Marker3D places pres du sol. Ajouter la hauteur necessaire selon
+le point d'origine de tes personnages, puis repliquer leurs apparitions
+avec ton systeme multijoueur.
+
+BLENDER
+Cuisine_Multijoueur.blend contient le decor modifiable sans plafond.
+Apercu_Cuisine.png est une vue en coupe : seuls pour cette image,
+les murs avant et droit sont masques. Les quatre murs sont dans le jeu.
+
+Les petits accessoires sont decoratifs. Les principales surfaces et
+obstacles ont des collisions en boites distinctes pour garder les trous.
+L'equilibrage des vitesses, tailles, sauts et cachettes reste a essayer
+avec plusieurs joueurs. Aucune navigation automatique n'est incluse.
+
+Creation procedurale assistee par IA pour Projet CatMeIfYouCan.

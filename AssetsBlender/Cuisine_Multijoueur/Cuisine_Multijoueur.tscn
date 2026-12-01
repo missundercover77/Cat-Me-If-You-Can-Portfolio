@@ -1,0 +1,695 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" uid="uid://c3lmn3xvb4lg2" path="res://AssetsBlender/Cuisine_Multijoueur/Cuisine_Multijoueur.glb" id="1"]
+
+
+[sub_resource type="BoxShape3D" id="Box_0"]
+size = Vector3(20, 0.32, 16)
+
+[sub_resource type="BoxShape3D" id="Box_1"]
+size = Vector3(20.4, 5.2, 0.25)
+
+[sub_resource type="BoxShape3D" id="Box_2"]
+size = Vector3(0.25, 5.2, 16)
+
+[sub_resource type="BoxShape3D" id="Box_3"]
+size = Vector3(0.25, 5.2, 16)
+
+[sub_resource type="BoxShape3D" id="Box_4"]
+size = Vector3(20.4, 5.2, 0.25)
+
+[sub_resource type="BoxShape3D" id="Box_5"]
+size = Vector3(2.35, 1.7, 2.15)
+
+[sub_resource type="BoxShape3D" id="Box_6"]
+size = Vector3(2.48, 0.16, 2.3)
+
+[sub_resource type="BoxShape3D" id="Box_7"]
+size = Vector3(0.12, 0.7, 0.12)
+
+[sub_resource type="BoxShape3D" id="Box_8"]
+size = Vector3(0.12, 0.7, 0.12)
+
+[sub_resource type="BoxShape3D" id="Box_9"]
+size = Vector3(0.12, 0.7, 0.12)
+
+[sub_resource type="BoxShape3D" id="Box_10"]
+size = Vector3(0.12, 0.7, 0.12)
+
+[sub_resource type="BoxShape3D" id="Box_11"]
+size = Vector3(2.35, 1.7, 2.15)
+
+[sub_resource type="BoxShape3D" id="Box_12"]
+size = Vector3(2.48, 0.16, 2.3)
+
+[sub_resource type="BoxShape3D" id="Box_13"]
+size = Vector3(0.12, 0.7, 0.12)
+
+[sub_resource type="BoxShape3D" id="Box_14"]
+size = Vector3(0.12, 0.7, 0.12)
+
+[sub_resource type="BoxShape3D" id="Box_15"]
+size = Vector3(0.12, 0.7, 0.12)
+
+[sub_resource type="BoxShape3D" id="Box_16"]
+size = Vector3(0.12, 0.7, 0.12)
+
+[sub_resource type="BoxShape3D" id="Box_17"]
+size = Vector3(2.35, 1.7, 2.15)
+
+[sub_resource type="BoxShape3D" id="Box_18"]
+size = Vector3(2.48, 0.16, 2.3)
+
+[sub_resource type="BoxShape3D" id="Box_19"]
+size = Vector3(0.12, 0.7, 0.12)
+
+[sub_resource type="BoxShape3D" id="Box_20"]
+size = Vector3(0.12, 0.7, 0.12)
+
+[sub_resource type="BoxShape3D" id="Box_21"]
+size = Vector3(0.12, 0.7, 0.12)
+
+[sub_resource type="BoxShape3D" id="Box_22"]
+size = Vector3(0.12, 0.7, 0.12)
+
+[sub_resource type="BoxShape3D" id="Box_23"]
+size = Vector3(2.35, 1.7, 2.15)
+
+[sub_resource type="BoxShape3D" id="Box_24"]
+size = Vector3(2.48, 0.16, 2.3)
+
+[sub_resource type="BoxShape3D" id="Box_25"]
+size = Vector3(0.12, 0.7, 0.12)
+
+[sub_resource type="BoxShape3D" id="Box_26"]
+size = Vector3(0.12, 0.7, 0.12)
+
+[sub_resource type="BoxShape3D" id="Box_27"]
+size = Vector3(0.12, 0.7, 0.12)
+
+[sub_resource type="BoxShape3D" id="Box_28"]
+size = Vector3(0.12, 0.7, 0.12)
+
+[sub_resource type="BoxShape3D" id="Box_29"]
+size = Vector3(2.35, 1.7, 2.15)
+
+[sub_resource type="BoxShape3D" id="Box_30"]
+size = Vector3(2.48, 0.16, 2.3)
+
+[sub_resource type="BoxShape3D" id="Box_31"]
+size = Vector3(0.12, 0.7, 0.12)
+
+[sub_resource type="BoxShape3D" id="Box_32"]
+size = Vector3(0.12, 0.7, 0.12)
+
+[sub_resource type="BoxShape3D" id="Box_33"]
+size = Vector3(0.12, 0.7, 0.12)
+
+[sub_resource type="BoxShape3D" id="Box_34"]
+size = Vector3(0.12, 0.7, 0.12)
+
+[sub_resource type="BoxShape3D" id="Box_35"]
+size = Vector3(2.35, 1.7, 2.15)
+
+[sub_resource type="BoxShape3D" id="Box_36"]
+size = Vector3(2.48, 0.16, 2.3)
+
+[sub_resource type="BoxShape3D" id="Box_37"]
+size = Vector3(0.12, 0.7, 0.12)
+
+[sub_resource type="BoxShape3D" id="Box_38"]
+size = Vector3(0.12, 0.7, 0.12)
+
+[sub_resource type="BoxShape3D" id="Box_39"]
+size = Vector3(0.12, 0.7, 0.12)
+
+[sub_resource type="BoxShape3D" id="Box_40"]
+size = Vector3(0.12, 0.7, 0.12)
+
+[sub_resource type="BoxShape3D" id="Box_41"]
+size = Vector3(2.25, 3.8, 2.25)
+
+[sub_resource type="BoxShape3D" id="Box_42"]
+size = Vector3(3.3, 1.1, 1.0)
+
+[sub_resource type="BoxShape3D" id="Box_43"]
+size = Vector3(3.3, 1.1, 1.0)
+
+[sub_resource type="BoxShape3D" id="Box_44"]
+size = Vector3(3.3, 1.1, 1.0)
+
+[sub_resource type="BoxShape3D" id="Box_45"]
+size = Vector3(5.2, 0.22, 2.8)
+
+[sub_resource type="BoxShape3D" id="Box_46"]
+size = Vector3(0.2, 2.06, 2.55)
+
+[sub_resource type="BoxShape3D" id="Box_47"]
+size = Vector3(0.2, 2.06, 2.55)
+
+[sub_resource type="BoxShape3D" id="Box_48"]
+size = Vector3(0.2, 2.06, 2.55)
+
+[sub_resource type="BoxShape3D" id="Box_49"]
+size = Vector3(4.65, 1.3, 2.45)
+
+[sub_resource type="BoxShape3D" id="Box_50"]
+size = Vector3(4, 0.2, 2.4)
+
+[sub_resource type="BoxShape3D" id="Box_51"]
+size = Vector3(0.2, 1.94, 0.2)
+
+[sub_resource type="BoxShape3D" id="Box_52"]
+size = Vector3(0.2, 1.94, 0.2)
+
+[sub_resource type="BoxShape3D" id="Box_53"]
+size = Vector3(0.2, 1.94, 0.2)
+
+[sub_resource type="BoxShape3D" id="Box_54"]
+size = Vector3(0.2, 1.94, 0.2)
+
+[sub_resource type="BoxShape3D" id="Box_55"]
+size = Vector3(1, 0.14, 1)
+
+[sub_resource type="BoxShape3D" id="Box_56"]
+size = Vector3(0.11, 0.94, 0.11)
+
+[sub_resource type="BoxShape3D" id="Box_57"]
+size = Vector3(0.11, 0.94, 0.11)
+
+[sub_resource type="BoxShape3D" id="Box_58"]
+size = Vector3(0.11, 0.94, 0.11)
+
+[sub_resource type="BoxShape3D" id="Box_59"]
+size = Vector3(0.11, 0.94, 0.11)
+
+[sub_resource type="BoxShape3D" id="Box_60"]
+size = Vector3(1, 1.25, 0.12)
+
+[sub_resource type="BoxShape3D" id="Box_61"]
+size = Vector3(1, 0.14, 1)
+
+[sub_resource type="BoxShape3D" id="Box_62"]
+size = Vector3(0.11, 0.94, 0.11)
+
+[sub_resource type="BoxShape3D" id="Box_63"]
+size = Vector3(0.11, 0.94, 0.11)
+
+[sub_resource type="BoxShape3D" id="Box_64"]
+size = Vector3(0.11, 0.94, 0.11)
+
+[sub_resource type="BoxShape3D" id="Box_65"]
+size = Vector3(0.11, 0.94, 0.11)
+
+[sub_resource type="BoxShape3D" id="Box_66"]
+size = Vector3(1, 1.25, 0.12)
+
+[sub_resource type="BoxShape3D" id="Box_67"]
+size = Vector3(1, 0.14, 1)
+
+[sub_resource type="BoxShape3D" id="Box_68"]
+size = Vector3(0.11, 0.94, 0.11)
+
+[sub_resource type="BoxShape3D" id="Box_69"]
+size = Vector3(0.11, 0.94, 0.11)
+
+[sub_resource type="BoxShape3D" id="Box_70"]
+size = Vector3(0.11, 0.94, 0.11)
+
+[sub_resource type="BoxShape3D" id="Box_71"]
+size = Vector3(0.11, 0.94, 0.11)
+
+[sub_resource type="BoxShape3D" id="Box_72"]
+size = Vector3(1, 1.25, 0.12)
+
+[sub_resource type="BoxShape3D" id="Box_73"]
+size = Vector3(1.6, 0.14, 4.7)
+
+[sub_resource type="BoxShape3D" id="Box_74"]
+size = Vector3(1.6, 0.14, 4.7)
+
+[sub_resource type="BoxShape3D" id="Box_75"]
+size = Vector3(1.6, 0.14, 4.7)
+
+[sub_resource type="BoxShape3D" id="Box_76"]
+size = Vector3(0.12, 3.2, 0.12)
+
+[sub_resource type="BoxShape3D" id="Box_77"]
+size = Vector3(0.12, 3.2, 0.12)
+
+[sub_resource type="BoxShape3D" id="Box_78"]
+size = Vector3(0.12, 3.2, 0.12)
+
+[sub_resource type="BoxShape3D" id="Box_79"]
+size = Vector3(0.12, 3.2, 0.12)
+
+[sub_resource type="BoxShape3D" id="Box_80"]
+size = Vector3(0.16, 1.04, 2.8)
+
+[sub_resource type="BoxShape3D" id="Box_81"]
+size = Vector3(0.16, 1.04, 2.8)
+
+[sub_resource type="BoxShape3D" id="Box_82"]
+size = Vector3(1.52, 0.2, 2.8)
+
+[sub_resource type="BoxShape3D" id="Box_83"]
+size = Vector3(0.16, 1.04, 3.0)
+
+[sub_resource type="BoxShape3D" id="Box_84"]
+size = Vector3(0.16, 1.04, 3.0)
+
+[sub_resource type="BoxShape3D" id="Box_85"]
+size = Vector3(1.52, 0.2, 3.0)
+
+[sub_resource type="BoxShape3D" id="Box_86"]
+size = Vector3(0.16, 1.04, 2.4)
+
+[sub_resource type="BoxShape3D" id="Box_87"]
+size = Vector3(0.16, 1.04, 2.4)
+
+[sub_resource type="BoxShape3D" id="Box_88"]
+size = Vector3(1.52, 0.2, 2.4)
+
+[sub_resource type="BoxShape3D" id="Box_89"]
+size = Vector3(1.0, 1.0, 1.0)
+
+[sub_resource type="BoxShape3D" id="Box_90"]
+size = Vector3(1.2, 1.2, 1.2)
+
+[sub_resource type="BoxShape3D" id="Box_91"]
+size = Vector3(0.8, 0.8, 0.8)
+
+[sub_resource type="BoxShape3D" id="Box_92"]
+size = Vector3(1.0, 1.0, 1.0)
+
+[sub_resource type="ProceduralSkyMaterial" id="SkyMat"]
+sky_top_color = Color(0.22, 0.38, 0.52, 1)
+sky_horizon_color = Color(0.72, 0.78, 0.8, 1)
+
+[sub_resource type="Sky" id="Sky"]
+sky_material = SubResource("SkyMat")
+
+[sub_resource type="Environment" id="Env"]
+background_mode = 2
+sky = SubResource("Sky")
+ambient_light_source = 3
+ambient_light_color = Color(0.85, 0.9, 1, 1)
+ambient_light_energy = 0.6
+
+[node name="CuisineMultijoueur" type="Node3D"]
+
+[node name="Decor" parent="." instance=ExtResource("1")]
+
+[node name="Collisions" type="StaticBody3D" parent="."]
+
+[node name="Sol_0" type="CollisionShape3D" parent="Collisions"]
+position = Vector3(0, -0.16, 0)
+shape = SubResource("Box_0")
+
+[node name="Mur_fond_1" type="CollisionShape3D" parent="Collisions"]
+position = Vector3(0, 2.6, -8)
+shape = SubResource("Box_1")
+
+[node name="Mur_gauche_2" type="CollisionShape3D" parent="Collisions"]
+position = Vector3(-10, 2.6, 0)
+shape = SubResource("Box_2")
+
+[node name="Mur_droit_3" type="CollisionShape3D" parent="Collisions"]
+position = Vector3(10, 2.6, 0)
+shape = SubResource("Box_3")
+
+[node name="Mur_avant_4" type="CollisionShape3D" parent="Collisions"]
+position = Vector3(0, 2.6, 8)
+shape = SubResource("Box_4")
+
+[node name="Caisson_cuisine_5" type="CollisionShape3D" parent="Collisions"]
+position = Vector3(-7.5, 1.55, -6.65)
+shape = SubResource("Box_5")
+
+[node name="Plan_de_travail_6" type="CollisionShape3D" parent="Collisions"]
+position = Vector3(-7.5, 2.46, -6.65)
+shape = SubResource("Box_6")
+
+[node name="Pied_meuble_7" type="CollisionShape3D" parent="Collisions"]
+position = Vector3(-8.4, 0.35, -5.9)
+shape = SubResource("Box_7")
+
+[node name="Pied_meuble_8" type="CollisionShape3D" parent="Collisions"]
+position = Vector3(-8.4, 0.35, -7.35)
+shape = SubResource("Box_8")
+
+[node name="Pied_meuble_9" type="CollisionShape3D" parent="Collisions"]
+position = Vector3(-6.6, 0.35, -5.9)
+shape = SubResource("Box_9")
+
+[node name="Pied_meuble_10" type="CollisionShape3D" parent="Collisions"]
+position = Vector3(-6.6, 0.35, -7.35)
+shape = SubResource("Box_10")
+
+[node name="Caisson_cuisine_11" type="CollisionShape3D" parent="Collisions"]
+position = Vector3(-5, 1.55, -6.65)
+shape = SubResource("Box_11")
+
+[node name="Plan_de_travail_12" type="CollisionShape3D" parent="Collisions"]
+position = Vector3(-5, 2.46, -6.65)
+shape = SubResource("Box_12")
+
+[node name="Pied_meuble_13" type="CollisionShape3D" parent="Collisions"]
+position = Vector3(-5.9, 0.35, -5.9)
+shape = SubResource("Box_13")
+
+[node name="Pied_meuble_14" type="CollisionShape3D" parent="Collisions"]
+position = Vector3(-5.9, 0.35, -7.35)
+shape = SubResource("Box_14")
+
+[node name="Pied_meuble_15" type="CollisionShape3D" parent="Collisions"]
+position = Vector3(-4.1, 0.35, -5.9)
+shape = SubResource("Box_15")
+
+[node name="Pied_meuble_16" type="CollisionShape3D" parent="Collisions"]
+position = Vector3(-4.1, 0.35, -7.35)
+shape = SubResource("Box_16")
+
+[node name="Caisson_cuisine_17" type="CollisionShape3D" parent="Collisions"]
+position = Vector3(-2.5, 1.55, -6.65)
+shape = SubResource("Box_17")
+
+[node name="Plan_de_travail_18" type="CollisionShape3D" parent="Collisions"]
+position = Vector3(-2.5, 2.46, -6.65)
+shape = SubResource("Box_18")
+
+[node name="Pied_meuble_19" type="CollisionShape3D" parent="Collisions"]
+position = Vector3(-3.4, 0.35, -5.9)
+shape = SubResource("Box_19")
+
+[node name="Pied_meuble_20" type="CollisionShape3D" parent="Collisions"]
+position = Vector3(-3.4, 0.35, -7.35)
+shape = SubResource("Box_20")
+
+[node name="Pied_meuble_21" type="CollisionShape3D" parent="Collisions"]
+position = Vector3(-1.6, 0.35, -5.9)
+shape = SubResource("Box_21")
+
+[node name="Pied_meuble_22" type="CollisionShape3D" parent="Collisions"]
+position = Vector3(-1.6, 0.35, -7.35)
+shape = SubResource("Box_22")
+
+[node name="Caisson_cuisine_23" type="CollisionShape3D" parent="Collisions"]
+position = Vector3(0, 1.55, -6.65)
+shape = SubResource("Box_23")
+
+[node name="Plan_de_travail_24" type="CollisionShape3D" parent="Collisions"]
+position = Vector3(0, 2.46, -6.65)
+shape = SubResource("Box_24")
+
+[node name="Pied_meuble_25" type="CollisionShape3D" parent="Collisions"]
+position = Vector3(-0.9, 0.35, -5.9)
+shape = SubResource("Box_25")
+
+[node name="Pied_meuble_26" type="CollisionShape3D" parent="Collisions"]
+position = Vector3(-0.9, 0.35, -7.35)
+shape = SubResource("Box_26")
+
+[node name="Pied_meuble_27" type="CollisionShape3D" parent="Collisions"]
+position = Vector3(0.9, 0.35, -5.9)
+shape = SubResource("Box_27")
+
+[node name="Pied_meuble_28" type="CollisionShape3D" parent="Collisions"]
+position = Vector3(0.9, 0.35, -7.35)
+shape = SubResource("Box_28")
+
+[node name="Caisson_cuisine_29" type="CollisionShape3D" parent="Collisions"]
+position = Vector3(2.5, 1.55, -6.65)
+shape = SubResource("Box_29")
+
+[node name="Plan_de_travail_30" type="CollisionShape3D" parent="Collisions"]
+position = Vector3(2.5, 2.46, -6.65)
+shape = SubResource("Box_30")
+
+[node name="Pied_meuble_31" type="CollisionShape3D" parent="Collisions"]
+position = Vector3(1.6, 0.35, -5.9)
+shape = SubResource("Box_31")
+
+[node name="Pied_meuble_32" type="CollisionShape3D" parent="Collisions"]
+position = Vector3(1.6, 0.35, -7.35)
+shape = SubResource("Box_32")
+
+[node name="Pied_meuble_33" type="CollisionShape3D" parent="Collisions"]
+position = Vector3(3.4, 0.35, -5.9)
+shape = SubResource("Box_33")
+
+[node name="Pied_meuble_34" type="CollisionShape3D" parent="Collisions"]
+position = Vector3(3.4, 0.35, -7.35)
+shape = SubResource("Box_34")
+
+[node name="Caisson_cuisine_35" type="CollisionShape3D" parent="Collisions"]
+position = Vector3(5, 1.55, -6.65)
+shape = SubResource("Box_35")
+
+[node name="Plan_de_travail_36" type="CollisionShape3D" parent="Collisions"]
+position = Vector3(5, 2.46, -6.65)
+shape = SubResource("Box_36")
+
+[node name="Pied_meuble_37" type="CollisionShape3D" parent="Collisions"]
+position = Vector3(4.1, 0.35, -5.9)
+shape = SubResource("Box_37")
+
+[node name="Pied_meuble_38" type="CollisionShape3D" parent="Collisions"]
+position = Vector3(4.1, 0.35, -7.35)
+shape = SubResource("Box_38")
+
+[node name="Pied_meuble_39" type="CollisionShape3D" parent="Collisions"]
+position = Vector3(5.9, 0.35, -5.9)
+shape = SubResource("Box_39")
+
+[node name="Pied_meuble_40" type="CollisionShape3D" parent="Collisions"]
+position = Vector3(5.9, 0.35, -7.35)
+shape = SubResource("Box_40")
+
+[node name="Frigo_41" type="CollisionShape3D" parent="Collisions"]
+position = Vector3(8.0, 1.9, -6.65)
+shape = SubResource("Box_41")
+
+[node name="Meuble_haut_42" type="CollisionShape3D" parent="Collisions"]
+position = Vector3(-7, 4.2, -7.35)
+shape = SubResource("Box_42")
+
+[node name="Meuble_haut_43" type="CollisionShape3D" parent="Collisions"]
+position = Vector3(-2, 4.2, -7.35)
+shape = SubResource("Box_43")
+
+[node name="Meuble_haut_44" type="CollisionShape3D" parent="Collisions"]
+position = Vector3(3, 4.2, -7.35)
+shape = SubResource("Box_44")
+
+[node name="Ilot_plateau_45" type="CollisionShape3D" parent="Collisions"]
+position = Vector3(0.5, 2.25, -1)
+shape = SubResource("Box_45")
+
+[node name="Ilot_pilier_46" type="CollisionShape3D" parent="Collisions"]
+position = Vector3(-1.9, 1.03, -1)
+shape = SubResource("Box_46")
+
+[node name="Ilot_pilier_47" type="CollisionShape3D" parent="Collisions"]
+position = Vector3(0.5, 1.03, -1)
+shape = SubResource("Box_47")
+
+[node name="Ilot_pilier_48" type="CollisionShape3D" parent="Collisions"]
+position = Vector3(2.9, 1.03, -1)
+shape = SubResource("Box_48")
+
+[node name="Ilot_rangement_haut_49" type="CollisionShape3D" parent="Collisions"]
+position = Vector3(0.5, 1.52, -1)
+shape = SubResource("Box_49")
+
+[node name="Table_plateau_50" type="CollisionShape3D" parent="Collisions"]
+position = Vector3(-5.8, 2.05, 3.4)
+shape = SubResource("Box_50")
+
+[node name="Table_pied_51" type="CollisionShape3D" parent="Collisions"]
+position = Vector3(-7.45, 0.97, 4.25)
+shape = SubResource("Box_51")
+
+[node name="Table_pied_52" type="CollisionShape3D" parent="Collisions"]
+position = Vector3(-7.45, 0.97, 2.55)
+shape = SubResource("Box_52")
+
+[node name="Table_pied_53" type="CollisionShape3D" parent="Collisions"]
+position = Vector3(-4.15, 0.97, 4.25)
+shape = SubResource("Box_53")
+
+[node name="Table_pied_54" type="CollisionShape3D" parent="Collisions"]
+position = Vector3(-4.15, 0.97, 2.55)
+shape = SubResource("Box_54")
+
+[node name="Chaise_assise_55" type="CollisionShape3D" parent="Collisions"]
+position = Vector3(-7, 1.0, 5.1)
+shape = SubResource("Box_55")
+
+[node name="Chaise_pied_56" type="CollisionShape3D" parent="Collisions"]
+position = Vector3(-7.38, 0.47, 5.4799999999999995)
+shape = SubResource("Box_56")
+
+[node name="Chaise_pied_57" type="CollisionShape3D" parent="Collisions"]
+position = Vector3(-7.38, 0.47, 4.72)
+shape = SubResource("Box_57")
+
+[node name="Chaise_pied_58" type="CollisionShape3D" parent="Collisions"]
+position = Vector3(-6.62, 0.47, 5.4799999999999995)
+shape = SubResource("Box_58")
+
+[node name="Chaise_pied_59" type="CollisionShape3D" parent="Collisions"]
+position = Vector3(-6.62, 0.47, 4.72)
+shape = SubResource("Box_59")
+
+[node name="Chaise_dossier_60" type="CollisionShape3D" parent="Collisions"]
+position = Vector3(-7, 1.65, 5.529999999999999)
+shape = SubResource("Box_60")
+
+[node name="Chaise_assise_61" type="CollisionShape3D" parent="Collisions"]
+position = Vector3(-4.7, 1.0, 5.1)
+shape = SubResource("Box_61")
+
+[node name="Chaise_pied_62" type="CollisionShape3D" parent="Collisions"]
+position = Vector3(-5.08, 0.47, 5.4799999999999995)
+shape = SubResource("Box_62")
+
+[node name="Chaise_pied_63" type="CollisionShape3D" parent="Collisions"]
+position = Vector3(-5.08, 0.47, 4.72)
+shape = SubResource("Box_63")
+
+[node name="Chaise_pied_64" type="CollisionShape3D" parent="Collisions"]
+position = Vector3(-4.32, 0.47, 5.4799999999999995)
+shape = SubResource("Box_64")
+
+[node name="Chaise_pied_65" type="CollisionShape3D" parent="Collisions"]
+position = Vector3(-4.32, 0.47, 4.72)
+shape = SubResource("Box_65")
+
+[node name="Chaise_dossier_66" type="CollisionShape3D" parent="Collisions"]
+position = Vector3(-4.7, 1.65, 5.529999999999999)
+shape = SubResource("Box_66")
+
+[node name="Chaise_assise_67" type="CollisionShape3D" parent="Collisions"]
+position = Vector3(-7, 1.0, 1.7)
+shape = SubResource("Box_67")
+
+[node name="Chaise_pied_68" type="CollisionShape3D" parent="Collisions"]
+position = Vector3(-7.38, 0.47, 2.08)
+shape = SubResource("Box_68")
+
+[node name="Chaise_pied_69" type="CollisionShape3D" parent="Collisions"]
+position = Vector3(-7.38, 0.47, 1.3199999999999998)
+shape = SubResource("Box_69")
+
+[node name="Chaise_pied_70" type="CollisionShape3D" parent="Collisions"]
+position = Vector3(-6.62, 0.47, 2.08)
+shape = SubResource("Box_70")
+
+[node name="Chaise_pied_71" type="CollisionShape3D" parent="Collisions"]
+position = Vector3(-6.62, 0.47, 1.3199999999999998)
+shape = SubResource("Box_71")
+
+[node name="Chaise_dossier_72" type="CollisionShape3D" parent="Collisions"]
+position = Vector3(-7, 1.65, 2.13)
+shape = SubResource("Box_72")
+
+[node name="Etagere_plateau_73" type="CollisionShape3D" parent="Collisions"]
+position = Vector3(-8.7, 0.78, -1.5)
+shape = SubResource("Box_73")
+
+[node name="Etagere_plateau_74" type="CollisionShape3D" parent="Collisions"]
+position = Vector3(-8.7, 1.8, -1.5)
+shape = SubResource("Box_74")
+
+[node name="Etagere_plateau_75" type="CollisionShape3D" parent="Collisions"]
+position = Vector3(-8.7, 2.8, -1.5)
+shape = SubResource("Box_75")
+
+[node name="Etagere_montant_76" type="CollisionShape3D" parent="Collisions"]
+position = Vector3(-9.35, 1.6, 0.65)
+shape = SubResource("Box_76")
+
+[node name="Etagere_montant_77" type="CollisionShape3D" parent="Collisions"]
+position = Vector3(-8.05, 1.6, 0.65)
+shape = SubResource("Box_77")
+
+[node name="Etagere_montant_78" type="CollisionShape3D" parent="Collisions"]
+position = Vector3(-9.35, 1.6, -3.65)
+shape = SubResource("Box_78")
+
+[node name="Etagere_montant_79" type="CollisionShape3D" parent="Collisions"]
+position = Vector3(-8.05, 1.6, -3.65)
+shape = SubResource("Box_79")
+
+[node name="Refuge_1_paroi_80" type="CollisionShape3D" parent="Collisions"]
+position = Vector3(4.32, 0.52, 4.9)
+shape = SubResource("Box_80")
+
+[node name="Refuge_1_paroi_81" type="CollisionShape3D" parent="Collisions"]
+position = Vector3(5.68, 0.52, 4.9)
+shape = SubResource("Box_81")
+
+[node name="Refuge_1_toit_82" type="CollisionShape3D" parent="Collisions"]
+position = Vector3(5, 0.82, 4.9)
+shape = SubResource("Box_82")
+
+[node name="Refuge_2_paroi_83" type="CollisionShape3D" parent="Collisions"]
+position = Vector3(7.220000000000001, 0.52, -0.1)
+shape = SubResource("Box_83")
+
+[node name="Refuge_2_paroi_84" type="CollisionShape3D" parent="Collisions"]
+position = Vector3(8.58, 0.52, -0.1)
+shape = SubResource("Box_84")
+
+[node name="Refuge_2_toit_85" type="CollisionShape3D" parent="Collisions"]
+position = Vector3(7.9, 0.82, -0.1)
+shape = SubResource("Box_85")
+
+[node name="Refuge_3_paroi_86" type="CollisionShape3D" parent="Collisions"]
+position = Vector3(-2.2800000000000002, 0.52, 5.7)
+shape = SubResource("Box_86")
+
+[node name="Refuge_3_paroi_87" type="CollisionShape3D" parent="Collisions"]
+position = Vector3(-0.92, 0.52, 5.7)
+shape = SubResource("Box_87")
+
+[node name="Refuge_3_toit_88" type="CollisionShape3D" parent="Collisions"]
+position = Vector3(-1.6, 0.82, 5.7)
+shape = SubResource("Box_88")
+
+[node name="Caisse_provisions_89" type="CollisionShape3D" parent="Collisions"]
+position = Vector3(3.6, 0.5, 2.5)
+shape = SubResource("Box_89")
+
+[node name="Caisse_provisions_90" type="CollisionShape3D" parent="Collisions"]
+position = Vector3(7, 0.6, 4.5)
+shape = SubResource("Box_90")
+
+[node name="Caisse_provisions_91" type="CollisionShape3D" parent="Collisions"]
+position = Vector3(-1.2, 0.4, 2.6)
+shape = SubResource("Box_91")
+
+[node name="Caisse_provisions_92" type="CollisionShape3D" parent="Collisions"]
+position = Vector3(5.7, 0.5, -3.2)
+shape = SubResource("Box_92")
+
+[node name="Spawn_Souris_1" type="Marker3D" parent="."]
+position = Vector3(-8, 0.05, 6)
+
+[node name="Spawn_Souris_2" type="Marker3D" parent="."]
+position = Vector3(8, 0.05, 6)
+
+[node name="Spawn_Souris_3" type="Marker3D" parent="."]
+position = Vector3(7, 0.05, -3.7)
+
+[node name="Spawn_Chat" type="Marker3D" parent="."]
+position = Vector3(0, 0.05, -4)
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Env")
+
+[node name="Soleil" type="DirectionalLight3D" parent="."]
+rotation_degrees = Vector3(-65, -25, 0)
+light_energy = 1.1
+shadow_enabled = true

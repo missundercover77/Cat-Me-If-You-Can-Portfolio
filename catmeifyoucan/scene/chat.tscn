@@ -1,0 +1,31 @@
+[gd_scene format=3 uid="uid://mdyclir4qq0q"]
+
+[ext_resource type="Script" uid="uid://onjs8rnwp2ae" path="res://scripts/Chat.cs" id="1_1781r"]
+[ext_resource type="Script" uid="uid://idxj3yepkp2v" path="res://scripts/AgentController.cs" id="2_miach"]
+[ext_resource type="Resource" uid="uid://b2h4nco2a2iq8" path="res://audio/meow.tres" id="2_v4gu4"]
+[ext_resource type="Script" uid="uid://d4muw6s0sxgbb" path="res://scripts/AnimationAnimal.cs" id="anim"]
+[ext_resource type="PackedScene" uid="uid://c7h0hxo2s607x" path="res://AssetsBlender/Animaux/Chat.glb" id="animal"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_odng3"]
+radius = 0.46
+height = 1.6
+
+[node name="Chat" type="CharacterBody3D" unique_id=1976354759 node_paths=PackedStringArray("ControllerNode")]
+script = ExtResource("1_1781r")
+ControllerNode = NodePath("AgentController")
+_meowSound = ExtResource("2_v4gu4")
+
+[node name="Visuel" type="Node3D" parent="." unique_id=1701424302]
+transform = Transform3D(-1, 0, 2.5351817e-06, 0, 1, 0, -2.5351817e-06, 0, -1, 0, -0.8, 0)
+script = ExtResource("anim")
+
+[node name="Modele" parent="Visuel" unique_id=562202134 instance=ExtResource("animal")]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1219113950]
+shape = SubResource("CapsuleShape3D_odng3")
+
+[node name="AgentController" type="Node3D" parent="." unique_id=1685301622 node_paths=PackedStringArray("NavigationAgent")]
+script = ExtResource("2_miach")
+NavigationAgent = NodePath("NavigationAgent3D")
+
+[node name="NavigationAgent3D" type="NavigationAgent3D" parent="AgentController" unique_id=1970134557]

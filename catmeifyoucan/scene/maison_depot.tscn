@@ -1,0 +1,14 @@
+[gd_scene format=3]
+[ext_resource type="Script" path="res://scripts/Taniere.cs" id="1"]
+[sub_resource type="BoxShape3D" id="zone"]
+size = Vector3(1.75,1.05,1.54)
+[node name="Taniere" type="StaticBody3D" node_paths=PackedStringArray("InteractionZone","ItemAnchor")]
+script = ExtResource("1")
+InteractionZone = NodePath("InteractionZone")
+ItemAnchor = NodePath("ItemAnchor")
+[node name="InteractionZone" type="Area3D" parent="."]
+collision_layer = 0
+position = Vector3(0,0.46,0)
+[node name="Volume" type="CollisionShape3D" parent="InteractionZone"]
+shape = SubResource("zone")
+[node name="ItemAnchor" type="Marker3D" parent="."]

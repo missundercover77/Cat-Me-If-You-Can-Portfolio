@@ -1,0 +1,146 @@
+[gd_scene format=3 uid="uid://c3hwoho38ydp1"]
+
+[ext_resource type="Script" uid="uid://ciaxpx0a5gfhc" path="res://scripts/victory/VictoryCinematic.cs" id="1_oxw82"]
+[ext_resource type="PackedScene" uid="uid://bhyn2e1q61ori" path="res://AssetsBlender/Objets/fromage.glb" id="2_5i6g0"]
+[ext_resource type="Resource" uid="uid://c5yri4wirhu8e" path="res://audio/victory.tres" id="2_s2lxl"]
+[ext_resource type="PackedScene" uid="uid://dny6x8hl0jig5" path="res://AssetsBlender/Animaux/Souris.glb" id="3_s2lxl"]
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_floor"]
+size = Vector2(12, 8)
+
+[sub_resource type="StandardMaterial3D" id="Material_floor"]
+albedo_color = Color(0.38, 0.22, 0.11, 1)
+
+[sub_resource type="Environment" id="Environment_warm"]
+background_mode = 1
+background_color = Color(0.12, 0.065, 0.035, 1)
+ambient_light_source = 3
+ambient_light_color = Color(1, 0.79, 0.55, 1)
+ambient_light_energy = 0.65
+tonemap_mode = 2
+
+[sub_resource type="StandardMaterial3D" id="Wood"]
+albedo_color = Color(0.23, 0.12, 0.055, 1)
+roughness = 0.9
+
+[sub_resource type="BoxMesh" id="Wall"]
+material = SubResource("Wood")
+size = Vector3(12, 5, 0.25)
+
+[sub_resource type="CylinderMesh" id="Plate"]
+top_radius = 0.7
+bottom_radius = 0.72
+height = 0.09
+
+[sub_resource type="StandardMaterial3D" id="Gold"]
+albedo_color = Color(1, 0.68, 0.12, 1)
+emission_enabled = true
+emission = Color(1, 0.55, 0.08, 1)
+emission_energy_multiplier = 0.7
+
+[sub_resource type="BoxMesh" id="ConfettiMesh"]
+material = SubResource("Gold")
+size = Vector3(0.055, 0.09, 0.018)
+
+[sub_resource type="BoxMesh" id="Plank"]
+material = SubResource("Wood")
+size = Vector3(12, 0.035, 0.035)
+
+[node name="VictoryCinematic" type="Node3D" unique_id=1347017508]
+script = ExtResource("1_oxw82")
+_victoryMusic = ExtResource("2_s2lxl")
+
+[node name="Floor" type="MeshInstance3D" parent="." unique_id=419204781]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.08, 0)
+mesh = SubResource("PlaneMesh_floor")
+surface_material_override/0 = SubResource("Material_floor")
+
+[node name="Fromage" parent="." unique_id=580623501 instance=ExtResource("2_5i6g0")]
+
+[node name="Souris" parent="." unique_id=844036436 instance=ExtResource("3_s2lxl")]
+transform = Transform3D(0.72971135, 0, 0.68375534, 0, 1, 0, -0.68375534, 0, 0.72971135, -1.8210216, 0, 0.04335773)
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=261487135]
+transform = Transform3D(0.8253356, 0.4050497, -0.3933902, 0, 0.6967067, 0.7173561, 0.5646425, -0.59205955, 0.57501686, 0, 0, 0)
+light_energy = 1.2
+shadow_enabled = true
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1580337689]
+environment = SubResource("Environment_warm")
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=1666174585]
+transform = Transform3D(1, 0, 0, 0, 0.9358968, 0.35227424, 0, -0.35227424, 0.9358968, 0, 3.4, 7.5)
+current = true
+
+[node name="BackWall" type="MeshInstance3D" parent="." unique_id=1149009908]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.4, -3.2)
+mesh = SubResource("Wall")
+
+[node name="Plate" type="MeshInstance3D" parent="." unique_id=1722361035]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.1, -0.025, 0)
+mesh = SubResource("Plate")
+
+[node name="WarmKey" type="OmniLight3D" parent="." unique_id=1882427623]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5, 2.5, 2)
+light_color = Color(1, 0.67, 0.32, 1)
+light_energy = 2.5
+shadow_enabled = true
+omni_range = 7.0
+
+[node name="RimLight" type="OmniLight3D" parent="." unique_id=464569233]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 1.5, -1.5)
+light_color = Color(1, 0.84, 0.54, 1)
+light_energy = 2.0
+omni_range = 6.0
+
+[node name="Confetti" type="CPUParticles3D" parent="." unique_id=2099394289]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, 1.2, 0)
+emitting = false
+amount = 100
+lifetime = 2.8
+one_shot = true
+explosiveness = 0.9
+mesh = SubResource("ConfettiMesh")
+direction = Vector3(0, 1, 0)
+spread = 75.0
+gravity = Vector3(0, -3, 0)
+initial_velocity_min = 1.0
+initial_velocity_max = 3.5
+angular_velocity_min = -180.0
+angular_velocity_max = 180.0
+
+[node name="FloorSeam0" type="MeshInstance3D" parent="." unique_id=637299519]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.065, -3.2)
+mesh = SubResource("Plank")
+
+[node name="FloorSeam1" type="MeshInstance3D" parent="." unique_id=587694501]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.065, -2.4)
+mesh = SubResource("Plank")
+
+[node name="FloorSeam2" type="MeshInstance3D" parent="." unique_id=1840732848]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.065, -1.6)
+mesh = SubResource("Plank")
+
+[node name="FloorSeam3" type="MeshInstance3D" parent="." unique_id=948714403]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.065, -0.8)
+mesh = SubResource("Plank")
+
+[node name="FloorSeam4" type="MeshInstance3D" parent="." unique_id=202020774]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.065, 0)
+mesh = SubResource("Plank")
+
+[node name="FloorSeam5" type="MeshInstance3D" parent="." unique_id=1502606685]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.065, 0.8)
+mesh = SubResource("Plank")
+
+[node name="FloorSeam6" type="MeshInstance3D" parent="." unique_id=366759812]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.065, 1.6)
+mesh = SubResource("Plank")
+
+[node name="FloorSeam7" type="MeshInstance3D" parent="." unique_id=272396713]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.065, 2.4)
+mesh = SubResource("Plank")
+
+[node name="FloorSeam8" type="MeshInstance3D" parent="." unique_id=2114968427]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.065, 3.2)
+mesh = SubResource("Plank")

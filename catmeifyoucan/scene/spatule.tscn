@@ -1,0 +1,24 @@
+[gd_scene format=3 uid="uid://bhusttbmvydso"]
+
+[ext_resource type="PackedScene" uid="uid://b2ecycls3a0ue" path="res://AssetsBlender/Objets/spatule_1.glb" id="1_52tfp"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_5wsk1"]
+size = Vector3(0.14135742, 0.04221344, 1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ycusv"]
+size = Vector3(0.31800842, 0.034423828, 0.45948792)
+
+[node name="Spatule" type="StaticBody3D" unique_id=1668388796]
+
+[node name="Visuel" type="Node3D" parent="." unique_id=429778955]
+
+[node name="spatule_1" parent="Visuel" unique_id=1200432200 instance=ExtResource("1_52tfp")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.3783574e-05, 3.7252903e-09, 0.00023205765)
+
+[node name="Manche_SpatuleCollision" type="CollisionShape3D" parent="." unique_id=785243664]
+transform = Transform3D(1, 0, 0, 0, 0.9953471, 0.09635419, 0, -0.09635419, 0.9953471, -0.00012207031, -0.009750862, 0.44774356)
+shape = SubResource("BoxShape3D_5wsk1")
+
+[node name="SpatuleCollision" type="CollisionShape3D" parent="." unique_id=1811098506]
+transform = Transform3D(1, 0, 0, 0, 0.90516603, -0.42505807, 0, 0.42505807, 0.90516603, 0.003578186, 0.033836212, -0.28557476)
+shape = SubResource("BoxShape3D_ycusv")

@@ -1,0 +1,249 @@
+[gd_scene format=3 uid="uid://butxwrbn8pyos"]
+
+[ext_resource type="PackedScene" uid="uid://pomy3h6wbmln" path="res://scene/sourit_test.tscn" id="1_laip1"]
+[ext_resource type="PackedScene" uid="uid://mdyclir4qq0q" path="res://scene/chat.tscn" id="2_r7g7t"]
+[ext_resource type="Script" uid="uid://dd033ikg8uljm" path="res://scripts/ScriptminimapCamera.cs" id="3_ar7d5"]
+[ext_resource type="PackedScene" uid="uid://dwicni7r23eyh" path="res://scene/pain.tscn" id="3_twjmo"]
+[ext_resource type="PackedScene" path="res://scene/maison_depot.tscn" id="4_rvlfy"]
+[ext_resource type="PackedScene" uid="uid://c68xtn6sa5a3f" path="res://scene/fromage.tscn" id="5_3cbxy"]
+[ext_resource type="PackedScene" uid="uid://bhusttbmvydso" path="res://scene/spatule.tscn" id="10_uvqca"]
+[ext_resource type="PackedScene" path="res://AssetsBlender/Cuisine_Multijoueur/Cuisine_Multijoueur.tscn" id="cuisine"]
+[ext_resource type="PackedScene" path="res://scene/manche_locale.tscn" id="hud"]
+[ext_resource type="NavigationMesh" path="res://scene/navigation_cuisine.tres" id="nav"]
+[ext_resource type="Script" uid="uid://d36ykj4e4hjto" path="res://scripts/Reseau/PartieReseau.cs" id="reseau"]
+
+[sub_resource type="CapsuleShape3D" id="capture"]
+radius = 0.54
+height = 1.7
+
+[sub_resource type="SceneReplicationConfig" id="Replication_chat"]
+properties/0/path = NodePath(".:position")
+properties/0/spawn = true
+properties/0/replication_mode = 1
+properties/1/path = NodePath("Visuel:rotation")
+properties/1/spawn = true
+properties/1/replication_mode = 1
+properties/2/path = NodePath("Visuel:Clip")
+properties/2/spawn = true
+properties/2/replication_mode = 2
+properties/3/path = NodePath("AgentController:EtatReseau")
+properties/3/spawn = true
+properties/3/replication_mode = 2
+properties/4/path = NodePath("AgentController:CibleReseau")
+properties/4/spawn = true
+properties/4/replication_mode = 2
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_uj3h4"]
+bg_color = Color(1, 1, 1, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+expand_margin_left = 8.0
+expand_margin_top = 8.0
+expand_margin_right = 8.0
+expand_margin_bottom = 8.0
+shadow_color = Color(0, 0, 0, 0.23529412)
+shadow_size = 16
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_5wsk1"]
+
+[sub_resource type="BoxShape3D" id="cache"]
+size = Vector3(1.54, 0.7, 1.75)
+
+[sub_resource type="BoxShape3D" id="maison"]
+size = Vector3(1.54, 0.7, 1.75)
+
+[node name="PartieCuisine" type="Node3D" unique_id=942412915]
+
+[node name="NavigationRegion3D" type="NavigationRegion3D" parent="." unique_id=1698752054]
+navigation_mesh = ExtResource("nav")
+
+[node name="Cuisine" parent="NavigationRegion3D" unique_id=604822203 instance=ExtResource("cuisine")]
+
+[node name="Pain" parent="NavigationRegion3D" unique_id=215443929 instance=ExtResource("3_twjmo")]
+transform = Transform3D(-6.1817236e-09, -6.1817236e-09, -0.2, -0.10911562, 0.16761199, -1.8080419e-09, 0.16761199, 0.10911562, -8.5532665e-09, -1.1748546, 0.4023951, 3.621983)
+
+[node name="Spatule" parent="NavigationRegion3D" unique_id=1668388796 instance=ExtResource("10_uvqca")]
+transform = Transform3D(-2, 6.193706e-08, -2.4766203e-07, -9.464597e-08, 1.622083, 1.1699775, 2.3709661e-07, 1.1699775, -1.622083, -1.0434034, 1.2270498, 1.9336517)
+
+[node name="Joueurs" type="Node3D" parent="." unique_id=1869927395]
+
+[node name="SpawnerJoueurs" type="MultiplayerSpawner" parent="." unique_id=1771774643]
+_spawnable_scenes = PackedStringArray("uid://pomy3h6wbmln")
+spawn_path = NodePath("../Joueurs")
+
+[node name="PartieReseau" type="Node" parent="." unique_id=493361905 node_paths=PackedStringArray("Joueurs", "SynchrosScene")]
+script = ExtResource("reseau")
+SceneSouris = ExtResource("1_laip1")
+Joueurs = NodePath("../Joueurs")
+SynchrosScene = [NodePath("../Chat/Synchro")]
+
+[node name="Chat" parent="." unique_id=1976354759 instance=ExtResource("2_r7g7t")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0.85, -8)
+
+[node name="Visuel" parent="Chat" index="0"]
+transform = Transform3D(-1, 0, 2.5351817e-06, 0, 1, 0, -2.5351817e-06, 0, -1, 0, -0.8, 0)
+
+[node name="AgentController" parent="Chat" index="2" unique_id=1685301622 node_paths=PackedStringArray("PointsPatrouille")]
+GroupeCibles = "souris_joueurs"
+PointsPatrouille = [NodePath("../../PointTestA"), NodePath("../../PointTestB"), NodePath("../../PointTestC"), NodePath("../../PointTestD")]
+
+[node name="Capture" type="Area3D" parent="Chat" unique_id=52930397]
+collision_layer = 0
+
+[node name="Forme" type="CollisionShape3D" parent="Chat/Capture" unique_id=24735852]
+shape = SubResource("capture")
+
+[node name="Synchro" type="MultiplayerSynchronizer" parent="Chat" unique_id=2069986562]
+replication_config = SubResource("Replication_chat")
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=2062687339]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_bottom = 16
+
+[node name="PanelContainer" type="PanelContainer" parent="MarginContainer" unique_id=1524969671]
+layout_mode = 2
+size_flags_horizontal = 8
+size_flags_vertical = 8
+theme_override_styles/panel = SubResource("StyleBoxFlat_uj3h4")
+
+[node name="SubViewportContainer" type="SubViewportContainer" parent="MarginContainer/PanelContainer" unique_id=1974314078]
+custom_minimum_size = Vector2(320, 180)
+layout_mode = 2
+stretch = true
+metadata/_edit_use_anchors_ = true
+
+[node name="SubViewport" type="SubViewport" parent="MarginContainer/PanelContainer/SubViewportContainer" unique_id=1537947647]
+handle_input_locally = false
+size = Vector2i(320, 180)
+render_target_update_mode = 4
+
+[node name="MinimapCamera" type="Camera3D" parent="MarginContainer/PanelContainer/SubViewportContainer/SubViewport" unique_id=1695076366]
+transform = Transform3D(1, 0, 0, 0, -0.00031344494, 0.99999994, 0, -0.99999994, -0.00031344494, -15, 8, 9)
+script = ExtResource("3_ar7d5")
+
+[node name="Taniere" parent="." unique_id=1247902739 instance=ExtResource("4_rvlfy")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -19.16, 0, 9)
+
+[node name="Repere" type="Label3D" parent="Taniere" unique_id=1596711435]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.65, 1.8, 0)
+billboard = 1
+no_depth_test = true
+modulate = Color(1, 0.87, 0.32, 1)
+text = "TANIÈRE  -  DÉPÔT"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Taniere" unique_id=1020073757]
+visible = false
+shape = SubResource("BoxShape3D_5wsk1")
+disabled = true
+
+[node name="fromage" parent="." unique_id=1766821603 instance=ExtResource("5_3cbxy")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12, 0.123977184, -5)
+
+[node name="fromage2" parent="." unique_id=1823021866 instance=ExtResource("5_3cbxy")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.6616697, 0.123977184, -12.422909)
+
+[node name="fromage3" parent="." unique_id=2042115012 instance=ExtResource("5_3cbxy")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.433557, 0.4530527, 1.8882204)
+
+[node name="fromage4" parent="." unique_id=332267992 instance=ExtResource("5_3cbxy")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.87232244, 2.3741307, -1.1606963)
+
+[node name="fromage5" parent="." unique_id=2050052383 instance=ExtResource("5_3cbxy")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.949419, 0.021222472, 2.411196)
+
+[node name="fromage6" parent="." unique_id=628883624 instance=ExtResource("5_3cbxy")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14.838751, 0.021222472, -2.9295945)
+
+[node name="PointTestA" type="Marker3D" parent="." unique_id=1545826270]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12, 0, -7)
+
+[node name="PointTestB" type="Marker3D" parent="." unique_id=337631123]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9, 0, 2)
+
+[node name="PointTestC" type="Marker3D" parent="." unique_id=1634780655]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 0, 3)
+
+[node name="PointTestD" type="Marker3D" parent="." unique_id=1711854653]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 0, -6)
+
+[node name="Manche" parent="." unique_id=1340511117 node_paths=PackedStringArray("Fromages") instance=ExtResource("hud")]
+Fromages = [NodePath("../fromage"), NodePath("../fromage2"), NodePath("../fromage3"), NodePath("../fromage4"), NodePath("../fromage5"), NodePath("../fromage6")]
+
+[node name="Abri1" type="Area3D" parent="." unique_id=254655371 groups=["refuges"]]
+transform = Transform3D(3.1391647e-07, 0, 1, 0, 1, 0, -1, 0, 3.1391647e-07, 19.15, 0.35, 8)
+collision_layer = 0
+
+[node name="Seuil" type="Marker3D" parent="Abri1" unique_id=1511178716]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.45, -2.15)
+
+[node name="Interieur" type="CollisionShape3D" parent="Abri1" unique_id=102679942]
+shape = SubResource("cache")
+
+[node name="Abri2" type="Area3D" parent="." unique_id=1845416390 groups=["refuges"]]
+transform = Transform3D(3.1391647e-07, 0, 1, 0, 1, 0, -1, 0, 3.1391647e-07, 19.15, 0.35, -5)
+collision_layer = 0
+
+[node name="Seuil" type="Marker3D" parent="Abri2" unique_id=771961606]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.45, -2.15)
+
+[node name="Interieur" type="CollisionShape3D" parent="Abri2" unique_id=604948747]
+shape = SubResource("cache")
+
+[node name="Abri3" type="Area3D" parent="." unique_id=1075230119 groups=["refuges"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 0.35, 15.15)
+collision_layer = 0
+
+[node name="Seuil" type="Marker3D" parent="Abri3" unique_id=1215424840]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.45, -2.15)
+
+[node name="Interieur" type="CollisionShape3D" parent="Abri3" unique_id=1254356209]
+shape = SubResource("cache")
+
+[node name="Abri4" type="Area3D" parent="." unique_id=957789201 groups=["refuges"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11, 0.35, 15.15)
+collision_layer = 0
+
+[node name="Seuil" type="Marker3D" parent="Abri4" unique_id=1510191752]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.45, -2.15)
+
+[node name="Interieur" type="CollisionShape3D" parent="Abri4" unique_id=1935946965]
+shape = SubResource("cache")
+
+[node name="Abri5" type="Area3D" parent="." unique_id=21699100 groups=["refuges"]]
+transform = Transform3D(3.1391647e-07, 0, 1, 0, 1, 0, -1, 0, 3.1391647e-07, -19.15, 0.35, -8)
+collision_layer = 0
+
+[node name="Seuil" type="Marker3D" parent="Abri5" unique_id=1709405331]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.45, 2.15)
+
+[node name="Interieur" type="CollisionShape3D" parent="Abri5" unique_id=1124870585]
+shape = SubResource("cache")
+
+[node name="Abri6" type="Area3D" parent="." unique_id=190532052 groups=["refuges"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13, 0.35, -15.15)
+collision_layer = 0
+
+[node name="Seuil" type="Marker3D" parent="Abri6" unique_id=1518120995]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.45, 2.15)
+
+[node name="Interieur" type="CollisionShape3D" parent="Abri6" unique_id=1838639258]
+shape = SubResource("cache")
+
+[node name="Abri7" type="Area3D" parent="." unique_id=407130823 groups=["refuges"]]
+transform = Transform3D(3.1391647e-07, 0, 1, 0, 1, 0, -1, 0, 3.1391647e-07, -19.15, 0.35, 9)
+collision_layer = 0
+
+[node name="Seuil" type="Marker3D" parent="Abri7" unique_id=823004388]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.45, 2.15)
+
+[node name="Interieur" type="CollisionShape3D" parent="Abri7" unique_id=28191102]
+shape = SubResource("maison")
+
+[editable path="Chat"]

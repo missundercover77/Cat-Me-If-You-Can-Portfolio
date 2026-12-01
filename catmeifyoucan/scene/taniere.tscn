@@ -1,0 +1,35 @@
+[gd_scene format=3 uid="uid://bn3s8dw7rsygu"]
+
+[ext_resource type="Script" uid="uid://blgg1ypk1vyp0" path="res://scripts/Taniere.cs" id="1_kk0dx"]
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_274va"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ci5g1"]
+albedo_color = Color(0, 0, 0, 1)
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_uj3h4"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_274va"]
+size = Vector3(0.079711914, 2.0183105, 2.0640259)
+
+[node name="Taniere" type="StaticBody3D" unique_id=1247902739 node_paths=PackedStringArray("InteractionZone", "ItemAnchor")]
+script = ExtResource("1_kk0dx")
+InteractionZone = NodePath("InteractionZone")
+ItemAnchor = NodePath("ItemAnchor")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=2078303075]
+transform = Transform3D(-4.3711385e-08, 0.99999994, 0, -0.99999994, -4.3711385e-08, 0, 0, 0, 1, 0, 0, 0)
+mesh = SubResource("PlaneMesh_274va")
+surface_material_override/0 = SubResource("StandardMaterial3D_ci5g1")
+
+[node name="InteractionZone" type="Area3D" parent="." unique_id=1233354895]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="InteractionZone" unique_id=318105689]
+transform = Transform3D(4.675, 0, 0, 0, 4.675, 0, 0, 0, 4.675, 0, 0, 0)
+shape = SubResource("SphereShape3D_uj3h4")
+
+[node name="ItemAnchor" type="Node3D" parent="." unique_id=732225516]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1379584138]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.026062012, -0.009643555, -0.028961182)
+shape = SubResource("BoxShape3D_274va")
