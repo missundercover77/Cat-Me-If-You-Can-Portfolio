@@ -13,7 +13,7 @@ Les idées, les mécaniques de jeu et les décisions de conception proviennent d
 
 **Outil utilisé :** ChatGPT (OpenAI)
 
-**Membre de l'équipe :** Micaela Tetang
+**Membre de l'équipe :** Micaela Gabrielle Ayang Tetang
 
 L'intelligence artificielle a été utilisée comme outil d'assistance au développement, à la correction du code, à la résolution de problèmes techniques et à la configuration de certaines fonctionnalités du projet.
 
