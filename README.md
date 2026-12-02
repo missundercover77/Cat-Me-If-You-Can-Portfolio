@@ -53,7 +53,7 @@ Réalisé en équipe, ce projet met en pratique la programmation orientée objet
 
 En multijoueur, le serveur arbitre le chronomètre, les captures et les conditions de victoire. Les clients contrôlent leur propre personnage et les informations de partie sont communiquées par RPC et synchronisation réseau.
 
-## Contributions personnelles — Micaela Tetang
+## Contributions personnelles — Michelle Atashi
 
 Mes contributions se concentrent principalement sur l’intégration audio et la cinématique de victoire, avec l’assistance de l’IA et l’adaptation de composants issus des notes de cours.
 
